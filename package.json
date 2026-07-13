@@ -1,0 +1,59 @@
+{
+  "name": "repo2md",
+  "displayName": "Repo2MD — Live Project Context",
+  "description": "Keeps one Markdown file in sync with your whole project: folder tree + every file's relative path and contents. Built for pasting into Copilot/LLM chats.",
+  "version": "0.1.0",
+  "publisher": "amirmuz",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": { "type": "git", "url": "https://github.com/dev-kir/repo2md" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "repo2md.generate",
+        "title": "Repo2MD: Generate Project Context Now"
+      }
+    ],
+    "configuration": {
+      "title": "Repo2MD",
+      "properties": {
+        "repo2md.outputFile": {
+          "type": "string",
+          "default": "PROJECT_CONTEXT.md",
+          "description": "Name of the generated Markdown file (created at each workspace folder root)."
+        },
+        "repo2md.autoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Regenerate automatically on save / file create / delete."
+        },
+        "repo2md.maxFileSizeKB": {
+          "type": "number",
+          "default": 64,
+          "description": "Files larger than this are listed in the tree but their contents are skipped."
+        },
+        "repo2md.profile": {
+          "type": "string",
+          "enum": ["generic", "playwright"],
+          "default": "generic",
+          "description": "Stack preset. 'playwright' additionally excludes playwright-report, test-results, blob-report, user-data (browser profiles), .auth and storage-state secret files."
+        },
+        "repo2md.extraIgnores": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Extra file/folder NAMES to ignore (exact name match, e.g. \"secrets\", \"big-data\")."
+        },
+        "repo2md.includeContents": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include file contents (not just the folder tree)."
+        }
+      }
+    }
+  }
+}
